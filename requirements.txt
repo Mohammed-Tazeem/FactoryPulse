@@ -1,0 +1,6 @@
+# Python 3.11; dashboard deployment and local demo dependencies.
+streamlit==1.67.0
+plotly==6.9.0
+pandas==2.2.2
+pyarrow==24.0.0
+uvicorn==0.54.0

@@ -1,0 +1,80 @@
+resources:
+  jobs:
+    factorypulse_pipeline:
+      name: ${var.job_name}
+      max_concurrent_runs: 1
+      timeout_seconds: 3600
+      tasks:
+        - task_key: smoke
+          max_retries: 0
+          timeout_seconds: 300
+          notebook_task:
+            notebook_path: ../notebooks/factorypulse_pipeline.py
+            base_parameters: &base
+              environment: ${var.environment}
+              project_source_root: ${var.project_source_root}
+              processing_date: ${var.processing_date}
+              run_id: '{{job.run_id}}'
+              stage: smoke
+        - task_key: bronze
+          depends_on:
+            - task_key: smoke
+          max_retries: 1
+          min_retry_interval_millis: 30000
+          timeout_seconds: 1200
+          notebook_task:
+            notebook_path: ../notebooks/factorypulse_pipeline.py
+            base_parameters:
+              <<: *base
+              stage: bronze
+        - task_key: silver
+          depends_on:
+            - task_key: bronze
+          max_retries: 1
+          min_retry_interval_millis: 30000
+          timeout_seconds: 1200
+          notebook_task:
+            notebook_path: ../notebooks/factorypulse_pipeline.py
+            base_parameters:
+              <<: *base
+              stage: silver
+        - task_key: quality_gate
+          depends_on:
+            - task_key: silver
+          max_retries: 1
+          timeout_seconds: 300
+          notebook_task:
+            notebook_path: ../notebooks/factorypulse_pipeline.py
+            base_parameters:
+              <<: *base
+              stage: quality_gate
+        - task_key: gold
+          depends_on:
+            - task_key: quality_gate
+          max_retries: 1
+          timeout_seconds: 900
+          notebook_task:
+            notebook_path: ../notebooks/factorypulse_pipeline.py
+            base_parameters:
+              <<: *base
+              stage: gold
+        - task_key: export
+          depends_on:
+            - task_key: gold
+          max_retries: 1
+          timeout_seconds: 900
+          notebook_task:
+            notebook_path: ../notebooks/factorypulse_pipeline.py
+            base_parameters:
+              <<: *base
+              stage: export
+        - task_key: verify
+          depends_on:
+            - task_key: export
+          max_retries: 1
+          timeout_seconds: 900
+          notebook_task:
+            notebook_path: ../notebooks/factorypulse_pipeline.py
+            base_parameters:
+              <<: *base
+              stage: verify

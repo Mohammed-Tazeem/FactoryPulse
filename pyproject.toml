@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "factorypulse"
+version = "0.1.0"
+description = "Synthetic industrial data engineering portfolio"
+requires-python = ">=3.11"
+dependencies = ["pyarrow==24.0.0", "PyYAML==6.0.1"]
+
+[project.optional-dependencies]
+dev = ["ruff==0.14.8", "pytest>=8,<10", "pandas==2.2.2"]
+
+[project.scripts]
+factorypulse = "factorypulse.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint.per-file-ignores]
+"notebooks/*.py" = ["F821"] # Databricks injects spark and dbutils at runtime.
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+

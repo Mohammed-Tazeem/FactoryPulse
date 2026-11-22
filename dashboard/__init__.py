@@ -1,0 +1,1 @@
+"""FactoryPulse public dashboard package."""

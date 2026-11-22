@@ -1,0 +1,14 @@
+seed: 20251121
+start_date: '2025-01-15'
+days: 1
+telemetry_anomalies:
+  duplicate_rate: 0.02
+  missing_sensor_rate: 0.01
+  invalid_measurement_rate: 0.005
+  late_arrival_rate: 0.03
+  unknown_machine_rate: 0.002
+plants:
+  DE01: Europe/Berlin
+  IN01: Asia/Kolkata
+  MX01: America/Mexico_City
+

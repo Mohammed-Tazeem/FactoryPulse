@@ -1,0 +1,33 @@
+bundle:
+  name: factorypulse
+
+include:
+  - resources/*.yml
+
+variables:
+  project_source_root:
+    description: Absolute bundle workspace path containing the deployed src directory
+    default: ${workspace.file_path}/src
+  processing_date:
+    default: '2025-01-15'
+  environment:
+    description: Required isolation namespace selected by the bundle target
+    default: baseline
+  job_name:
+    description: Distinct workflow name for each deployment target
+    default: factorypulse-free-pipeline
+
+sync:
+  include:
+    - src/factorypulse/**
+
+targets:
+  free:
+    mode: development
+    default: true
+  scale_test:
+    mode: development
+    variables:
+      environment: scale_test
+      job_name: factorypulse-scale-test-pipeline
+

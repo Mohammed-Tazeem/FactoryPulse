@@ -1,0 +1,2 @@
+"""FactoryPulse local data pipeline."""
+

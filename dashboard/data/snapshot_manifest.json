@@ -1,0 +1,174 @@
+{
+  "source_run_id": "334582329675169",
+  "snapshot_exported_at_utc": "2026-11-21T15:33:27.350755702Z",
+  "tables": {
+    "agg_daily_downtime.parquet": {
+      "sha256": "77b126668e6e2ae73eb337440a29c693054c22c13f4f99826dbc1d9b153e8c95",
+      "rows": 63,
+      "columns": [
+        "plant_id",
+        "machine_id",
+        "local_date",
+        "failure_count",
+        "repair_min",
+        "completed_repairs",
+        "operating_min",
+        "mttr_min",
+        "mtbf_operating_min"
+      ]
+    },
+    "agg_daily_oee.parquet": {
+      "sha256": "6048f8e1aaa2f42f152d2376a4bd97760d48093bd052856fb4f6bc60bb407fd5",
+      "rows": 316,
+      "columns": [
+        "plant_id",
+        "line_id",
+        "machine_id",
+        "shift_date",
+        "planned_min",
+        "operating_min",
+        "ideal_productive_min",
+        "total_units",
+        "good_units",
+        "availability",
+        "performance",
+        "quality",
+        "oee",
+        "performance_over_100pct"
+      ]
+    },
+    "agg_daily_quality.parquet": {
+      "sha256": "2a121a59b7315320211e3995cff99d474e2e32f189287e36066865a45635f737",
+      "rows": 316,
+      "columns": [
+        "plant_id",
+        "line_id",
+        "machine_id",
+        "shift_date",
+        "inspected_units",
+        "first_pass_good_units",
+        "first_pass_defective_units",
+        "final_good_units",
+        "fpy",
+        "defective_ppm",
+        "scrap_rate"
+      ]
+    },
+    "agg_defect_analysis.parquet": {
+      "sha256": "1a12e4c482c72294db778e2f49f2896ec18740c53f159a1a9e6389edd0e4e5cd",
+      "rows": 316,
+      "columns": [
+        "plant_id",
+        "line_id",
+        "machine_id",
+        "shift_date",
+        "defect_type",
+        "defective_units"
+      ]
+    },
+    "agg_line_throughput.parquet": {
+      "sha256": "26a1869ab9b02a01d681a535ca396c0dc1ff47cd94b6e925a3e128aba02f5a5b",
+      "rows": 63,
+      "columns": [
+        "plant_id",
+        "line_id",
+        "shift_date",
+        "produced_units",
+        "good_units"
+      ]
+    },
+    "dim_date.parquet": {
+      "sha256": "b8ca7df47d6d7b5d63cfc9f330202ecc2d2722888c80e60071d86ad9f97cd4a9",
+      "rows": 7,
+      "columns": [
+        "date_key",
+        "year",
+        "month",
+        "day_of_month"
+      ]
+    },
+    "dim_line.parquet": {
+      "sha256": "42983b5016c36c28d3e8d43afeab7acb96640f7cb03de4607d6e50ff7a5af3e1",
+      "rows": 9,
+      "columns": [
+        "line_id",
+        "plant_id",
+        "final_station_number"
+      ]
+    },
+    "dim_machine.parquet": {
+      "sha256": "5b632883766a2512f9d3cad89bf6b2b9b33cec39c1b861f5755818abdea177c6",
+      "rows": 46,
+      "columns": [
+        "machine_id",
+        "line_id",
+        "plant_id",
+        "station_number",
+        "valid_from",
+        "valid_to",
+        "is_current",
+        "machine_sk"
+      ]
+    },
+    "dim_plant.parquet": {
+      "sha256": "1a166c56428b783ca3085929cea330ccbca1dd02f730779b75f89ee986601e46",
+      "rows": 3,
+      "columns": [
+        "plant_id",
+        "timezone"
+      ]
+    },
+    "dim_shift.parquet": {
+      "sha256": "c54d186edf4d4ef91d4857e102227a6cb41442e44fd5e19df89ff85fe97cfbd4",
+      "rows": 3,
+      "columns": [
+        "shift_id",
+        "local_start_hour",
+        "duration_min"
+      ]
+    },
+    "fact_downtime.parquet": {
+      "sha256": "36d64f70ac7e49011e0ffb01e73128bf14ff9083d87dc5e4b2f710e6cdc60b04",
+      "rows": 63,
+      "columns": [
+        "maintenance_id",
+        "machine_id",
+        "failure_id",
+        "failure_code",
+        "start_ts",
+        "end_ts",
+        "maintenance_type",
+        "component",
+        "repair_duration_min",
+        "plant_id",
+        "local_date"
+      ]
+    },
+    "fact_production.parquet": {
+      "sha256": "eabddecfebe9e766e890c2e8266f538b8f75605b320b59a05b3da9ac6b7dfa79",
+      "rows": 945,
+      "columns": [
+        "production_id",
+        "machine_id",
+        "machine_sk",
+        "line_id",
+        "plant_id",
+        "product_id",
+        "batch_id",
+        "shift_id",
+        "shift_date",
+        "shift_start_ts",
+        "shift_end_ts",
+        "station_number",
+        "planned_quantity",
+        "produced_quantity",
+        "good_quantity",
+        "planned_production_min",
+        "downtime_min",
+        "ideal_cycle_time_sec",
+        "operating_min",
+        "ideal_productive_min"
+      ]
+    }
+  }
+}

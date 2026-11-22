@@ -1,0 +1,18 @@
+{
+  "dataset": "FactoryPulse synthetic seven-day Gold snapshot",
+  "source_period": "2025-01-15 through 2025-01-21",
+  "snapshot_exported_at_utc": "2026-11-21T15:33:27.350755702Z",
+  "source_run_id": "334582329675169",
+  "replay_run_id": "612893587480549",
+  "repository_url": "",
+  "observability": {
+    "bronze_telemetry_rows": 462619,
+    "accepted_telemetry_rows": 445879,
+    "duplicate_telemetry_rows": 9019,
+    "quarantined_telemetry_rows": 7721
+  },
+  "workflow_runs": [
+    {"run_type": "Initial", "run_id": "334582329675169", "status": "SUCCESS", "duration_seconds": 534},
+    {"run_type": "Unchanged-data replay", "run_id": "612893587480549", "status": "SUCCESS", "duration_seconds": 336}
+  ]
+}
