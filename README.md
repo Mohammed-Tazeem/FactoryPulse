@@ -43,7 +43,7 @@ The checked-in snapshot consists of 12 real synthetic Gold Parquet exports (61,3
 Python 3.11 is used for local validation and the dashboard dependency set.
 
 ```powershell
-python -m pip install -r requirements.txt
+python -m pip install -r dashboard/requirements.txt
 python -m streamlit run dashboard/app.py
 ```
 

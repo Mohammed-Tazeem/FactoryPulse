@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import ast
 import hashlib
 import unittest
 from datetime import date
@@ -23,6 +24,36 @@ DATA = ROOT / "dashboard" / "data"
 
 
 class DashboardCalculationTests(unittest.TestCase):
+    def test_cloud_requirements_cover_dashboard_imports_without_heavy_sdks(self):
+        requirements = DATA.parent / "requirements.txt"
+        self.assertTrue(requirements.is_file())
+        self.assertFalse((ROOT / "requirements.txt").exists())
+        pinned = {
+            line.split("==", maxsplit=1)[0].strip().lower()
+            for line in requirements.read_text(encoding="utf-8").splitlines()
+            if line.strip() and not line.lstrip().startswith("#")
+        }
+        self.assertEqual(pinned, {"streamlit", "plotly", "pandas", "pyarrow"})
+        devcontainer = (ROOT / ".devcontainer" / "devcontainer.json").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn("dashboard/requirements.txt", devcontainer)
+        self.assertNotIn("pip3 install --user streamlit", devcontainer)
+
+        imported = set()
+        for module_path in (ROOT / "dashboard" / "app.py",
+                            ROOT / "dashboard" / "analytics.py",
+                            ROOT / "dashboard" / "snapshot_manifest.py"):
+            tree = ast.parse(module_path.read_text(encoding="utf-8"))
+            for node in ast.walk(tree):
+                if isinstance(node, ast.Import):
+                    imported.update(alias.name.split(".", maxsplit=1)[0] for alias in node.names)
+                elif isinstance(node, ast.ImportFrom) and node.module:
+                    imported.add(node.module.split(".", maxsplit=1)[0])
+        external_runtime_imports = imported & {"streamlit", "plotly", "pandas", "pyarrow"}
+        self.assertEqual(external_runtime_imports, pinned)
+        self.assertFalse(imported & {"pyspark", "databricks", "azure"})
+
     def test_oee_rollup_uses_additive_components_not_average_percentages(self):
         frame = pd.DataFrame(
             [
